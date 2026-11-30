@@ -1,0 +1,38 @@
+* b2_q4_mismatch_whatif.cir - AG-EQE-02 Q4 eksploratif: VTH cabang C +5 mV (deterministik, bukan statistik)
+* PERTANYAAN: Seberapa sensitif IC terhadap pergeseran VTH 5 mV?
+.title AG-EQE-02 Q4 eksploratif: VTH cabang C +5 mV (deterministik, bukan statistik)
+.include models_exam.inc
+VDD vdd 0 3.3
+* referensi ideal (Q1/Q2): IREF mengalir dari VDD ke transistor dioda MREF
+IREF vdd xi DC 20u
+* ammeter 0 V: IREF diukur, bukan diketik
+VIREF xi vbn 0
+MREF vbn vbn 0 0 NMOS_T W=5u L=1u
+* cabang output: sink NMOS sisi bawah. Node output ditahan oleh sumber tegangan (= node tahap hilir;
+* arus cabang sebenarnya ditarik dari VDD lewat beban tahap hilir). VO_A, VO_B = 1.0 V (MODEL-ASSUMED).
+MA da vbn 0 0 NMOS_T W=5u L=1u
+MB db vbn 0 0 NMOS_T W=10u L=1u
+MC dc vbn 0 0 NMOS_T_DVT W=25u L=1u
+VOA da 0 1.0
+VOB db 0 1.0
+VOC dc 0 0.3
+* overhead startup/lokal (anggaran pembelajaran 10 uA)
+IOVH vdd 0 10u
+.control
+set wr_singlescale
+set wr_vecnames
+op
+let iref_ua = i(viref)*1e6
+let ia_ua = -i(voa)*1e6
+let ib_ua = -i(vob)*1e6
+let ic_ua = -i(voc)*1e6
+let vgs_ref = v(vbn)
+let vov_ref = v(vbn) - 0.45
+* total catu = arus dari VDD (IREF + overhead) + arus cabang (ditarik dari VDD lewat beban hilir)
+let ivdd_ua = -i(vdd)*1e6
+let isup_ua = ivdd_ua + ia_ua + ib_ua + ic_ua
+let p_uw = 3.3*isup_ua
+let errc_pct = (ic_ua - 100)/100*100
+print iref_ua ivdd_ua ia_ua ib_ua ic_ua vgs_ref vov_ref isup_ua p_uw errc_pct
+.endc
+.end

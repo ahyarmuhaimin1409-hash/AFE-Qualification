@@ -1,0 +1,151 @@
+
+* CHAPTER 0 - Q4
+* AC Frequency Response Verification
+
+* Candidate anti-alias RC circuit
+VS src 0 DC 0.7 AC 1
+RS src path 1k
+RF path port 1k
+
+RIN port 0 1Meg
+CP port 0 100p
+CIN port 0 100p
+CF port 0 100p
+
+.control
+
+echo === AC FREQUENCY RESPONSE VERIFICATION ===
+
+set wr_singlescale
+set wr_vecnames
+set numdgt=12
+
+* ======================================
+* CASE 1: CF = 100 pF
+* ======================================
+
+echo
+echo --- CF = 100 pF ---
+
+alter CF 100p
+
+ac dec 200 10 10Meg
+
+let h0 = 1000000/1002000
+let gain_mag = mag(v(port)/v(src))
+let gain_norm = gain_mag/h0
+let gain_db = 20*log10(gain_norm)
+let phase_deg = cph(v(port)/v(src))*180/pi
+
+meas ac pole_hz WHEN gain_db=-3.0102999566 FALL=1
+meas ac signal_norm FIND gain_norm AT=2000
+meas ac noise_norm FIND gain_norm AT=100000
+meas ac noise_db FIND gain_db AT=100000
+
+let signal_percent = signal_norm*100
+let noise_percent = noise_norm*100
+let attenuation_db = -noise_db
+
+print pole_hz signal_percent noise_percent attenuation_db
+
+wrdata results/data/ac_cf_100p.csv gain_norm gain_db phase_deg
+
+* ======================================
+* CASE 2: CF = 1 nF
+* ======================================
+
+echo
+echo --- CF = 1 nF ---
+
+alter CF 1n
+
+ac dec 200 10 10Meg
+
+let h0 = 1000000/1002000
+let gain_mag = mag(v(port)/v(src))
+let gain_norm = gain_mag/h0
+let gain_db = 20*log10(gain_norm)
+let phase_deg = cph(v(port)/v(src))*180/pi
+
+meas ac pole_hz WHEN gain_db=-3.0102999566 FALL=1
+meas ac signal_norm FIND gain_norm AT=2000
+meas ac noise_norm FIND gain_norm AT=100000
+meas ac noise_db FIND gain_db AT=100000
+
+let signal_percent = signal_norm*100
+let noise_percent = noise_norm*100
+let attenuation_db = -noise_db
+
+print pole_hz signal_percent noise_percent attenuation_db
+
+wrdata results/data/ac_cf_1n.csv gain_norm gain_db phase_deg
+
+* ======================================
+* CASE 3: CF = 10 nF
+* ======================================
+
+echo
+echo --- CF = 10 nF ---
+
+alter CF 10n
+
+ac dec 200 10 10Meg
+
+let h0 = 1000000/1002000
+let gain_mag = mag(v(port)/v(src))
+let gain_norm = gain_mag/h0
+let gain_db = 20*log10(gain_norm)
+let phase_deg = cph(v(port)/v(src))*180/pi
+
+meas ac pole_hz WHEN gain_db=-3.0102999566 FALL=1
+meas ac signal_norm FIND gain_norm AT=2000
+meas ac noise_norm FIND gain_norm AT=100000
+meas ac noise_db FIND gain_db AT=100000
+
+let signal_percent = signal_norm*100
+let noise_percent = noise_norm*100
+let attenuation_db = -noise_db
+
+print pole_hz signal_percent noise_percent attenuation_db
+
+wrdata results/data/ac_cf_10n.csv gain_norm gain_db phase_deg
+
+* ======================================
+* CASE 4: CF = 100 nF
+* ======================================
+
+echo
+echo --- CF = 100 nF ---
+
+alter CF 100n
+
+ac dec 200 10 10Meg
+
+let h0 = 1000000/1002000
+let gain_mag = mag(v(port)/v(src))
+let gain_norm = gain_mag/h0
+let gain_db = 20*log10(gain_norm)
+let phase_deg = cph(v(port)/v(src))*180/pi
+
+meas ac pole_hz WHEN gain_db=-3.0102999566 FALL=1
+meas ac signal_norm FIND gain_norm AT=2000
+meas ac noise_norm FIND gain_norm AT=100000
+meas ac noise_db FIND gain_db AT=100000
+
+let signal_percent = signal_norm*100
+let noise_percent = noise_norm*100
+let attenuation_db = -noise_db
+
+print pole_hz signal_percent noise_percent attenuation_db
+
+wrdata results/data/ac_cf_100n.csv gain_norm gain_db phase_deg
+
+echo
+echo Filter attenuation target: OPEN
+echo Passband tolerance: OPEN
+echo AC frequency response verification completed.
+
+quit
+
+.endc
+.end

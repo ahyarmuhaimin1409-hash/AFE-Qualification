@@ -1,0 +1,68 @@
+
+* CHAPTER 0 - Q4
+* DC Loading Verification
+
+* Nominal teaching circuit
+VS src 0 DC 0.2
+RS src port 1k
+RIN port 0 1Meg
+CP port 0 100p
+CIN port 0 100p
+
+.control
+
+echo === DC LOADING VERIFICATION ===
+
+* Operating point at minimum source voltage
+echo
+echo --- Minimum Source Voltage ---
+
+op
+
+let voltage_drop = v(src)-v(port)
+let dc_error = abs(voltage_drop/v(src))*100
+
+print v(src)
+print v(port)
+print voltage_drop
+print dc_error
+print i(VS)
+
+* Operating point at maximum source voltage
+echo
+echo --- Maximum Source Voltage ---
+
+alter VS 1.2
+
+op
+
+let voltage_drop = v(src)-v(port)
+let dc_error = abs(voltage_drop/v(src))*100
+
+print v(src)
+print v(port)
+print voltage_drop
+print dc_error
+print i(VS)
+
+* DC sweep
+echo
+echo --- DC Sweep ---
+
+dc VS 0.2 1.2 0.01
+
+let voltage_drop = v(src)-v(port)
+let dc_error = abs(voltage_drop/v(src))*100
+
+set wr_singlescale
+set wr_vecnames
+
+wrdata results/data/dc_loading.csv v(src) v(port) voltage_drop dc_error
+
+echo
+echo DC loading verification completed.
+
+quit
+
+.endc
+.end

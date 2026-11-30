@@ -1,0 +1,76 @@
+
+* CHAPTER 0 - Q4
+* Transient Settling Verification
+
+* Nominal teaching circuit
+VS src 0 PULSE(0.2 1.2 1u 1n 1n 10u 20u)
+RS src port 1k
+RIN port 0 1Meg
+CP port 0 100p
+CIN port 0 100p
+
+* Accurate transient settings
+.options reltol=1e-7 vntol=1e-9 abstol=1e-12
+
+.control
+
+echo === TRANSIENT SETTLING VERIFICATION ===
+
+* Transient analysis
+tran 1n 5u 0 1n
+
+* Initial voltage before rising step
+meas tran v_initial FIND v(port) AT=0.9u
+
+* Final DC target calculated from nominal model
+let v_final = 1.2*1Meg/(1k+1Meg)
+
+* Sampling 2 us after the end of the rising edge
+meas tran v_sample FIND v(port) AT=3.001u
+
+* Measure voltage after settling
+meas tran v_end FIND v(port) AT=5u
+
+* Calculate settling error
+let settling_error = abs(v_final-v_sample)/abs(v_final-v_initial)*100
+
+* Measure time constant at 63.212% of the step
+let v_tau = v_initial+0.632120559*(v_final-v_initial)
+
+meas tran t63 WHEN v(port)=$&v_tau RISE=1
+
+* Reference to end of rising edge
+let tau_measured = t63-1.001u
+let tau_us = tau_measured*1e6
+
+* Print results
+echo
+echo --- Settling Results ---
+
+print v_initial
+print v_final
+print v_sample
+print v_end
+print settling_error
+print tau_us
+
+* Acceptance criterion
+if settling_error <= 0.1
+    echo Settling status: PASS
+else
+    echo Settling status: FAIL
+end
+
+* Export transient waveform
+set wr_singlescale
+set wr_vecnames
+
+wrdata results/data/transient_settling.csv v(src) v(port) i(VS)
+
+echo
+echo Transient settling verification completed.
+
+quit
+
+.endc
+.end

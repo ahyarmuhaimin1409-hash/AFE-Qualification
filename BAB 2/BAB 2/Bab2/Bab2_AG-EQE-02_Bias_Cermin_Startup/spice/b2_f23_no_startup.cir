@@ -1,0 +1,62 @@
+* b2_f23_no_startup.cir - F2.3 bantuan startup dihilangkan
+* PERTANYAAN: Apakah rangkaian terjebak di kesetimbangan nol-arus?
+.title F2.3 bantuan startup dihilangkan
+.include models_exam.inc
+* catu dinyalakan: 0 -> 3.3 V dalam 1 us
+VDD vdd 0 PWL(0 0 1u 3.3)
+* --- referensi self-biased (beta-multiplier) -> IREF = 2/(R^2*beta)*(1-1/sqrt(K))^2, K = 4
+M1 vbn vbn 0 0 NMOS_T W=5u L=1u
+M2 vbp vbn s2 0 NMOS_T W=20u L=1u
+RSB s2 0 6.65k
+M3 vbp vbp vdd vdd PMOS_T W=12.5u L=1u
+M4 n4 vbp vdd vdd PMOS_T W=12.5u L=1u
+* ammeter 0 V untuk mengukur IREF
+VIREF n4 vbn 0
+* kapasitansi gate parasitik (MODEL-ASSUMED; level-1 tidak punya kapasitansi) - perlu agar
+* keadaan nol-arus terlihat fisis saat VDD naik
+CPG vbp vdd 0.1p
+CNG vbn 0 0.1p
+* --- bantuan startup DIHILANGKAN (F2.3)
+* --- jalur distribusi bias
+RBIAS vbn vbd 50k
+CBIAS vbd 0 50p
+MA da vbd 0 0 NMOS_T W=5u L=1u
+MB db vbd 0 0 NMOS_T W=10u L=1u
+MC dc vbd 0 0 NMOS_T W=25u L=1u
+VOA da 0 1.0
+VOB db 0 1.0
+VOC dc 0 0.30
+.control
+set wr_singlescale
+set wr_vecnames
+tran 5n 100u uic
+let iref = i(viref)
+let ia = -i(voa)
+let ib = -i(vob)
+let ic = -i(voc)
+let isup = -i(vdd)
+wrdata b2_f23_no_startup.csv v(vdd) v(vbn) v(vbd) v(vbp) iref ic isup
+meas tran vbd_fin find v(vbd) at=99.0u
+meas tran ic_fin find ic at=99.0u
+meas tran iref_fin find iref at=99.0u
+let iref_ua = iref_fin*1e6
+let ic_ua = ic_fin*1e6
+print iref_ua ic_ua
+meas tran isup_fin find isup at=99.0u
+meas tran ic_20u find ic at=20u
+meas tran vbd_20u find v(vbd) at=20u
+let vbd_err20_pct = (vbd_fin - vbd_20u)/vbd_fin*100
+let ic_err20_pct = (ic_20u - ic_fin)/ic_fin*100
+let thr_v = 0.999*vbd_fin
+let thr_i = 0.95*ic_fin
+meas tran t_vbd_01pct when v(vbd)=thr_v rise=1
+meas tran t_ic_5pct when ic=thr_i rise=1
+meas tran ia_fin find ia at=99.0u
+meas tran ib_fin find ib at=99.0u
+* p_uw = daya dari VDD saja (referensi + startup); p_sys_uw = + arus cabang A/B/C
+let p_uw = isup_fin*3.3e6
+let isys_ua = (isup_fin + ia_fin + ib_fin + ic_fin)*1e6
+let p_sys_uw = isys_ua*3.3
+print vbd_err20_pct ic_err20_pct p_uw isys_ua p_sys_uw
+.endc
+.end
