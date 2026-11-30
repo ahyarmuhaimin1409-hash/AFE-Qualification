@@ -1,0 +1,10 @@
+Translasi offset ekuivalen - model shunt ideal
+Voff in 0 200u
+Rsh in 0 200u
+.control
+set wr_vecnames
+set wr_singlescale
+dc Voff -400u 400u 10u
+wrdata shunt.dat i(Voff)
+.endc
+.end

@@ -1,0 +1,1 @@
+digraph G {rankdir=LR; graph [bgcolor=white]; node [shape=box style="rounded,filled" fillcolor="#E6F3F2" color="#34847F" fontname="DejaVu Sans"]; edge [color="#31566A"];n0[label="Sumber tegangan"];n1[label="A · drain → 50 kΩ"];n2[label="B · source → 5 kΩ"];n3[label="Sumber arus"];n4[label="C · port source"];n0->n1;n0->n2;n3->n4;}

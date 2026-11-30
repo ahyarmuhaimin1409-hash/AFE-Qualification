@@ -1,0 +1,17 @@
+BAB 3 — Memilih topologi dari kebutuhan port
+
+Buka hasil_uji.xlsx untuk membandingkan model. Nilai kosong menunjukkan hasil tidak terdefinisi/tidak tercapai. Grafik analitik berasal dari persamaan, simulasi.png dari keluaran ngspice 44.2.
+
+Reproduksi dari direktori hasil ekstraksi (Python 3, NumPy, Matplotlib, libngspice):
+python analitik.py
+python spice.py nominal.cir
+Ulangi untuk F1.cir, R1.cir, F2.cir, R2.cir, F3.cir dan R3.cir serta deck tambahan jika ada. Atau gunakan ngspice -b nama.cir.
+python ringkas.py 3
+Notebook analitik.ipynb berisi persamaan yang sama. pembanding.py menyediakan nilai nominal dari fungsi ideal(3).
+
+*.dat memuat vektor mentah dengan satuan SI. Kolom pertama menyatakan skala analisis. *.log adalah keluaran simulator. File sweep_*.csv dan peta.csv (bila ada) adalah hasil parameter sweep analitik. Kode .dot membentuk gambar jalur fungsional.
+
+Rencana: Periksa titik kerja, transfer pada 100 kHz dan bentuk gelombang 10 µA atau 10 mV. Nolkan sumber AC dan injeksikan 1 µA untuk mengukur impedansi tiap simpul. Rdeg 500 Ω menguji pengorbanan gain pada bias yang dipulihkan.
+Prediksi sebelum simulasi oleh penyusun: A memerlukan penguatan inversi, B isolasi dan gain dekat satu, C gerak tegangan sekecil mungkin.
+
+Sumber: PDF tugas AG-EQE-03-AFE. Model pendidikan, tanpa PDK dan tanpa pengukuran perangkat fisik.

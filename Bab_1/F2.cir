@@ -1,0 +1,21 @@
+Bab 1 - F2 - model pendidikan
+Vdd dd 0 1.8
+Vg g 0 dc .7 ac 1 sin(.7 .01 100k)
+M1 out g 0 0 teach W=1u L=1u
+.model teach NMOS(level=1 VTO=.5 KP=.00451 LAMBDA=.110864745)
+Rd dd out 8200
+Cc out load 1u
+Rl load 0 50000
+Cl out 0 10p
+.control
+set wr_singlescale
+set wr_vecnames
+set numdgt=12
+op
+wrdata F2_op.dat v(out) @m1[id] @m1[gm] @m1[gds]
+ac dec 80 100 1G
+wrdata F2_ac.dat vdb(out)
+tran 50n 20u
+wrdata F2_tran.dat v(g) v(out)
+.endc
+.end

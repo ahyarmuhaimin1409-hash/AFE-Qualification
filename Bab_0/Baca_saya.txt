@@ -1,0 +1,17 @@
+BAB 0 — Dari sensor ke simpul sampling ADC
+
+Buka hasil_uji.xlsx untuk membandingkan model. Nilai kosong menunjukkan hasil tidak terdefinisi/tidak tercapai. Grafik analitik berasal dari persamaan, simulasi.png dari keluaran ngspice 44.2.
+
+Reproduksi dari direktori hasil ekstraksi (Python 3, NumPy, Matplotlib, libngspice):
+python analitik.py
+python spice.py nominal.cir
+Ulangi untuk F1.cir, R1.cir, F2.cir, R2.cir, F3.cir dan R3.cir serta deck tambahan jika ada. Atau gunakan ngspice -b nama.cir.
+python ringkas.py 0
+Notebook analitik.ipynb berisi persamaan yang sama. pembanding.py menyediakan nilai nominal dari fungsi ideal(0).
+
+*.dat memuat vektor mentah dengan satuan SI. Kolom pertama menyatakan skala analisis. *.log adalah keluaran simulator. File sweep_*.csv dan peta.csv (bila ada) adalah hasil parameter sweep analitik. Kode .dot membentuk gambar jalur fungsional.
+
+Rencana: Uji DC di kedua ujung rentang. Untuk transien, ukur sisa relatif terhadap langkah akhir yang sudah terbebani pada 2 µs sesudah tepi. Sweep AC menilai pole kandidat pada cabang filter terisolasi.
+Prediksi sebelum simulasi oleh penyusun: Settling diperkirakan membatasi lebih dulu. Amati Vport pada aperture dan bandingkan dengan plateau.
+
+Sumber: PDF tugas AG-EQE-00-AFE. Model pendidikan, tanpa PDK dan tanpa pengukuran perangkat fisik.

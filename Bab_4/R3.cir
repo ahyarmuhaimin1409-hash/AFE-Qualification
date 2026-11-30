@@ -1,0 +1,28 @@
+Bab 4 - R3 - model pendidikan
+Vdd dd 0 3.3
+Vcm cm 0 1.65
+Vdif dif 0 0
+Bp p 0 V=v(cm)+v(dif)/2
+Bn n 0 V=v(cm)-v(dif)/2
+M1 d1 p s s pair W=1u L=1u
+M2 d2 n s s pair W=1u L=1u
+.model pair nmos(level=1 vto=.55 kp=.01)
+R1 dd d1 20k
+R2 dd d2 20000
+Btail s 0 I=(100u+(v(s)-1)/1000000)*min(1,max(0,v(s)/.2))
+
+.control
+set wr_singlescale
+set wr_vecnames
+set numdgt=12
+op
+wrdata R3_op.dat v(s) v(d1) v(d2) @m1[id] @m2[id]
+dc Vdif -.12 .12 .001
+wrdata R3_diff.dat v(d1) v(d2) v(s)
+dc Vcm .4 3.15 .005
+wrdata R3_cm.dat v(d1) v(d2) v(s)
+alter Vdif=0.01
+dc Vcm .4 3.15 .005
+wrdata R3_cm10.dat v(d1) v(d2) v(s)
+.endc
+.end

@@ -1,0 +1,1 @@
+digraph G {rankdir=LR; graph [bgcolor=white]; node [shape=box style="rounded,filled" fillcolor="#E6F3F2" color="#34847F" fontname="DejaVu Sans"]; edge [color="#31566A"];n0[label="IREF dan startup"];n1[label="Vref"];n2[label="RBIAS / CBIAS"];n3[label="Mirror A · 1×"];n4[label="Mirror B · 2×"];n5[label="Mirror C · 5×"];n0->n1;n1->n2;n2->n3;n2->n4;n2->n5;}

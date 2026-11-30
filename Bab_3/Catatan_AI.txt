@@ -1,0 +1,24 @@
+D13 — Catatan penyusunan berbantuan AI
+
+Permintaan pengguna: “jawab sertakan bukti jawaban seperti kode gambar atau  file excel jika perlu, buat jawabannya dalam bentuk word dan buktinya dalam file zipp, pisahkan file dan bukti file per bab”.
+Tidak ada prediksi pra-AI atau tiga prompt terpisah dari peserta yang disertakan. Tiga penggunaan di bawah berlangsung dalam satu permintaan dan tidak menggantikan log asli peserta.
+
+Penggunaan 1: penjelasan dan pemeriksaan F3.1 (A · RL menjadi 5 kΩ).
+Hipotesis mekanisme: Zeff drain turun menjadi 3,012 kΩ tanpa mengubah Q.
+Hasil yang diperiksa: Keluaran 30,12 mV puncak gagal terhadap 50 mV.
+Bukti independen dari prosa: F1.cir, F1.log, vektor keluaran F1_*.dat, dan kolom R1 pada ringkasan.csv.
+Interpretasi dan tindak lanjut: R1 mengembalikan 50 kΩ dan memeriksa ketiga port.
+
+Penggunaan 2: penjelasan dan pemeriksaan F3.2 (B · RL menjadi 1 kΩ).
+Hipotesis mekanisme: Konduktansi beban naik sehingga gmRL turun dari 25 ke 5.
+Hasil yang diperiksa: Transfer menjadi 5/6 = 0,8333 dan gagal.
+Bukti independen dari prosa: F2.cir, F2.log, vektor keluaran F2_*.dat, dan kolom R2 pada ringkasan.csv.
+Interpretasi dan tindak lanjut: R2 memulihkan 5 kΩ. Untuk tetap memakai 1 kΩ dibutuhkan gm ≥19 mS pada model ideal.
+
+Penggunaan 3: penjelasan dan pemeriksaan F3.3 (C · gm menjadi 0,2 mS).
+Hipotesis mekanisme: Bias arus dikurangi menjadi 4 µA. Zin lokal naik ke sekitar 5 kΩ.
+Hasil yang diperiksa: Model sinyal kecil memberi 50 mV, gagal. Eksitasi 10 µA melebihi bias 4 µA sehingga gelombang transien tidak layak dianggap sinus linear.
+Bukti independen dari prosa: F3.cir, F3.log, vektor keluaran F3_*.dat, dan kolom R3 pada ringkasan.csv.
+Interpretasi dan tindak lanjut: R3 mengembalikan bias 100 µA. Verifikasi gm, impedansi dan respons nominal dari berkas AC serta transien.
+
+Contoh klaim yang ditolak dalam pembahasan (bukan kutipan dari peserta): Salah jika buffer dianggap selalu memiliki gain satu. Pada 1 kΩ, gain turun ke 0,8333.

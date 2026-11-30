@@ -1,0 +1,24 @@
+D13 — Catatan penyusunan berbantuan AI
+
+Permintaan pengguna: “jawab sertakan bukti jawaban seperti kode gambar atau  file excel jika perlu, buat jawabannya dalam bentuk word dan buktinya dalam file zipp, pisahkan file dan bukti file per bab”.
+Tidak ada prediksi pra-AI atau tiga prompt terpisah dari peserta yang disertakan. Tiga penggunaan di bawah berlangsung dalam satu permintaan dan tidak menggantikan log asli peserta.
+
+Penggunaan 1: penjelasan dan pemeriksaan F4.1 (rt tail dari 1 MΩ ke 10 kΩ).
+Hipotesis mekanisme: Langkah CM 0,2 V mengubah arus tail sekitar 19,09 µA, dibandingkan 0,199 µA nominal.
+Hasil yang diperiksa: Arus dan tegangan kedua drain bergerak bersama. Simetri sempurna tetap membatalkan konversi CM ke vod.
+Bukti independen dari prosa: F1.cir, F1.log, vektor keluaran F1_*.dat, dan kolom R1 pada ringkasan.csv.
+Interpretasi dan tindak lanjut: Pulihkan rt 1 MΩ. R1 menguji kembali gain lokal dan selisih vod.
+
+Penggunaan 2: penjelasan dan pemeriksaan F4.2 (R2 dari 20 ke 20,4 kΩ).
+Hipotesis mekanisme: Pada arus yang hampir sama, jatuh tegangan drain menjadi tidak sama. vod pada vd nol = −20,0 mV.
+Hasil yang diperiksa: Langkah CM memberi tambahan −0,03998 mV setelah baseline dikurangkan. CMRR sekitar 100,09 dB, masih lulus.
+Bukti independen dari prosa: F2.cir, F2.log, vektor keluaran F2_*.dat, dan kolom R2 pada ringkasan.csv.
+Interpretasi dan tindak lanjut: R2 mengembalikan kesamaan beban. Periksa offset keluaran, gain dan kebocoran CM.
+
+Penggunaan 3: penjelasan dan pemeriksaan F4.3 (VCM turun ke 0,6 V).
+Hipotesis mekanisme: VS turun menjadi 0,0192 V pada vd nol. Margin tail −0,181 V dan arus setiap cabang tinggal 4,75 µA.
+Hasil yang diperiksa: Gain lokal turun menjadi 6,16. Pada vd tetap +10 mV, vod hanya 61,18 mV.
+Bukti independen dari prosa: F3.cir, F3.log, vektor keluaran F3_*.dat, dan kolom R3 pada ringkasan.csv.
+Interpretasi dan tindak lanjut: R3 menguji kondisi nominal. Untuk masukan eksternal 0,6 V, R3_low menambah 1,05 V sama pada dua input sehingga VCM internal 1,65 V. Realisasi level shifter tetap OPEN.
+
+Contoh klaim yang ditolak dalam pembahasan (bukan kutipan dari peserta): Salah jika tail lemah saja dianggap pasti menghasilkan keluaran diferensial. F1 tetap simetris.

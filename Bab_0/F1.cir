@@ -1,0 +1,19 @@
+Bab 0 - F1 - model pendidikan
+Vs in 0 dc 1.2 ac 1 pulse(0.2 1.2 1u 1p 1p 20u 50u)
+Rs in out 10000
+Ri out 0 1000000
+C out 0 200p
+Rf in filt 1k
+Cf filt 0 15.915494n
+.control
+set wr_singlescale
+set wr_vecnames
+set numdgt=12
+dc Vs .2 1.2 .1
+wrdata F1_dc.dat v(out)
+tran 2n 8u
+wrdata F1_tran.dat v(in) v(out)
+ac dec 60 100 100Meg
+wrdata F1_ac.dat vdb(filt) vdb(out)
+.endc
+.end

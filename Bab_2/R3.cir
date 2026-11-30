@@ -1,0 +1,29 @@
+Bab 2 - R3 - model pendidikan
+Vdd dd 0 3.3
+Ven en 0 dc 1 pulse(0 1 1n 1n 1n 2u 400u)
+Bref dd ref I=20u*max(v(en),min(1,max(0,(v(ref)-.25)/.1)))
+Mref ref ref 0 0 base W=1u L=1u
+.model base nmos(level=1 vto=.5 kp=.00062992126 lambda=.02)
+Ebuf drive 0 ref 0 1
+Rb drive bias 50k
+Cb bias 0 50p
+Va dd a 2.55
+Vb dd b 2.55
+Vc dd c 3.0
+Ma a bias 0 0 base W=1u L=1u
+Mb b bias 0 0 base W=2u L=1u
+Mc c bias 0 0 base W=5u L=1u
+Iaux dd 0 10u
+Rleak ref 0 1T
+.control
+set wr_singlescale
+set wr_vecnames
+set numdgt=12
+op
+wrdata R3_op.dat v(ref) v(bias) v(c) @mref[id] @ma[id] @mb[id] @mc[id] i(Vdd)
+dc Vc 3.3 2.3 -.002
+wrdata R3_dc.dat v(c) i(Vc)
+tran 20n 100u uic
+wrdata R3_tran.dat v(ref) v(bias) i(Vc) v(en)
+.endc
+.end

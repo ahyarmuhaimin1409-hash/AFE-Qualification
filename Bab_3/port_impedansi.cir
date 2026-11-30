@@ -1,0 +1,28 @@
+Bab 3 - nominal - model pendidikan
+Vdd dd 0 1.8
+Vg g 0 dc .7 ac 0 sin(.7 .01 100k)
+Ma a g 0 0 teach W=1u L=1u
+.model teach nmos(level=1 vto=.5 kp=.00451 lambda=.110864745)
+Ra dd a 8200
+Ca a al 1u
+Rla al 0 50000
+Vgb gb 0 dc 1.1 ac 0 sin(1.1 .01 100k)
+Mb dd gb b b ideal W=5u L=1u
+.model ideal nmos(level=1 vto=.5 kp=.005)
+Ib b 0 500u
+Cb b bl 1u
+Rlb bl 0 5000
+Vgc gc 0 .9
+Mc dd gc c c ideal W=1u L=1u
+Ic c 0 dc 100u ac 0 sin(100u 10u 100k)
+Rst c 0 1G
+IaTest 0 a ac 1u
+IbTest 0 b ac 1u
+IcTest 0 c ac 1u
+.control
+set wr_singlescale
+set wr_vecnames
+ac lin 1 100k 100k
+wrdata impedansi.dat vm(a) vm(b) vm(c)
+.endc
+.end

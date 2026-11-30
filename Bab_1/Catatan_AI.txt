@@ -1,0 +1,24 @@
+D13 — Catatan penyusunan berbantuan AI
+
+Permintaan pengguna: “jawab sertakan bukti jawaban seperti kode gambar atau  file excel jika perlu, buat jawabannya dalam bentuk word dan buktinya dalam file zipp, pisahkan file dan bukti file per bab”.
+Tidak ada prediksi pra-AI atau tiga prompt terpisah dari peserta yang disertakan. Tiga penggunaan di bawah berlangsung dalam satu permintaan dan tidak menggantikan log asli peserta.
+
+Penggunaan 1: penjelasan dan pemeriksaan F1.1 (RL menjadi 5 kΩ).
+Hipotesis mekanisme: Q dan gm tetap. Zeff turun dari 6,581 menjadi 3,012 kΩ.
+Hasil yang diperiksa: |Av| = 3,012 gagal, sementara pole justru naik.
+Bukti independen dari prosa: F1.cir, F1.log, vektor keluaran F1_*.dat, dan kolom R1 pada ringkasan.csv.
+Interpretasi dan tindak lanjut: Pulihkan atau isolasi beban. R1 mengulang gain, pole dan daya.
+
+Penggunaan 2: penjelasan dan pemeriksaan F1.2 (CL menjadi 10 pF).
+Hipotesis mekanisme: Muatan per volt naik sepuluh kali. Pole turun dari 24,18 ke 2,418 MHz.
+Hasil yang diperiksa: Gain frekuensi rendah sekitar 6,58 tetap lulus. Bandwidth gagal.
+Bukti independen dari prosa: F2.cir, F2.log, vektor keluaran F2_*.dat, dan kolom R2 pada ringkasan.csv.
+Interpretasi dan tindak lanjut: Pulihkan CL 1 pF. R2 memeriksa gain, pole dan daya.
+
+Penggunaan 3: penjelasan dan pemeriksaan F1.3 (VDD menjadi 1,5 V).
+Hipotesis mekanisme: Jika ID dipertahankan tepat 100 µA, VDQ = 0,68 V. Pada gate tetap, SPICE memberi 97,23 µA dan 0,703 V akibat ro terbatas.
+Hasil yang diperiksa: Margin DC masih positif 0,503 V. Simulasi tidak menunjukkan keluar dari saturasi atau kegagalan target gain.
+Bukti independen dari prosa: F3.cir, F3.log, vektor keluaran F3_*.dat, dan kolom R3 pada ringkasan.csv.
+Interpretasi dan tindak lanjut: R3 menguji ulang pada 1,8 V. R3_low menyetel bias gate ke 0,703069 V pada 1,5 V untuk memulihkan target ID. Margin tetap lebih kecil.
+
+Contoh klaim yang ditolak dalam pembahasan (bukan kutipan dari peserta): Salah jika penurunan VDD langsung dinilai sebagai trioda. Margin pada F3 masih positif.

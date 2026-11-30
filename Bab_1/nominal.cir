@@ -1,0 +1,21 @@
+Bab 1 - nominal - model pendidikan
+Vdd dd 0 1.8
+Vg g 0 dc .7 ac 1 sin(.7 .01 100k)
+M1 out g 0 0 teach W=1u L=1u
+.model teach NMOS(level=1 VTO=.5 KP=.00451 LAMBDA=.110864745)
+Rd dd out 8200
+Cc out load 1u
+Rl load 0 50000
+Cl out 0 1p
+.control
+set wr_singlescale
+set wr_vecnames
+set numdgt=12
+op
+wrdata nominal_op.dat v(out) @m1[id] @m1[gm] @m1[gds]
+ac dec 80 100 1G
+wrdata nominal_ac.dat vdb(out)
+tran 50n 20u
+wrdata nominal_tran.dat v(g) v(out)
+.endc
+.end

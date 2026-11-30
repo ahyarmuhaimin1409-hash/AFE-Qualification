@@ -1,0 +1,1 @@
+digraph G {rankdir=LR; graph [bgcolor=white]; node [shape=box style="rounded,filled" fillcolor="#E6F3F2" color="#34847F" fontname="DejaVu Sans"]; edge [color="#31566A"];n0[label="Sensor terskala"];n1[label="Rs"];n2[label="Port ADC"];n3[label="RIN → ground"];n4[label="CP + CIN → ground"];n0->n1;n1->n2;n2->n3;n2->n4;}
