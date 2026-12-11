@@ -1,0 +1,43 @@
+
+Note: No compatibility mode selected!
+
+
+Circuit: bab 3 - misi a (common source) - r1 redesign: rl 5k tetap, w 1u -> 4u, vg 0.6 v dari op sweep bab 1
+
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+No. of Data Rows : 1
+v(a) = 9.800000e-01
+@ma[id] = 1.000000e-04
+@ma[gm] = 2.000000e-03
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+No. of Data Rows : 201
+av_a                =  6.027551e+00
+av_a = 6.027551e+00
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+Initial Transient Solution
+--------------------------
+
+Node                                   Voltage
+----                                   -------
+dd                                         1.8
+g                                          0.6
+a                                         0.98
+al                                           0
+vg#branch                                    0
+vdd#branch                             -0.0001
+
+
+No. of Data Rows : 2008
+vo_pp               =  1.204330e-01 from=  1.000000e-05 to=  4.000000e-05
+vo_pk_mv = 6.021650e+01
+LULUS jika vo_pk_mv >= 50
+Note: Simulation executed from .control section 

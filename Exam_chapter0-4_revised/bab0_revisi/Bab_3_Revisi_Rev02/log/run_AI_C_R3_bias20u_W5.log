@@ -1,0 +1,45 @@
+
+Note: No compatibility mode selected!
+
+
+Circuit: bab 3 - misi c (common gate) - r3 redesign: bias 20 ua (2x puncak sinyal), w 5u (gm 1 ms)
+
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+No. of Data Rows : 1
+v(c) = 3.599996e-01
+@mc[gm] = 1.000009e-03
+@mc[id] = 2.000036e-05
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+No. of Data Rows : 201
+zin_ohm             =  9.999900e-03
+zin = 9.999900e+02
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+Initial Transient Solution
+--------------------------
+
+Node                                   Voltage
+----                                   -------
+dd                                         1.8
+gc                                         0.9
+c                                         0.36
+vgc#branch                                   0
+vdd#branch                        -2.00004e-05
+
+
+No. of Data Rows : 2008
+vc_maks             =  3.717151e-01 at=  3.750560e-05
+vc_min              =  3.510100e-01 at=  3.250560e-05
+id_min              =  1.000043e-05 at=  3.750560e-05
+gerak_mv = 1.035255e+01
+id_min = 1.000043e-05
+LULUS jika gerak_mv <= 20 DAN id_min > 0 (transistor tidak pernah cutoff)
+Note: Simulation executed from .control section 

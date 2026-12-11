@@ -1,0 +1,22 @@
+Bab 3 - Misi A (common source) - R1 redesign: RL 5k TETAP, W 1u -> 4u, VG 0.6 V dari OP sweep Bab 1
+* Revisi Bab 3 Rev02 - netlist draf AI (Claude), 9 Des 2026. Wajib dijalankan dan dicek peserta.
+Vdd dd 0 1.8
+Vg g 0 dc .6 ac 1 sin(.6 .01 100k)
+Ma a g 0 0 teach W=4u L=1u
+.model teach nmos(level=1 vto=.5 kp=.00451 lambda=.110864745)
+Ra dd a 8200
+Ca a al 1u
+Rla al 0 5000
+.control
+op
+print v(a) @ma[id] @ma[gm]
+ac dec 50 100 1Meg
+meas ac av_a find vm(a) at=1k
+print av_a
+tran 20n 40u
+meas tran vo_pp PP v(a) from=10u to=40u
+let vo_pk_mv = vo_pp/2*1000
+print vo_pk_mv
+echo "LULUS jika vo_pk_mv >= 50"
+.endc
+.end

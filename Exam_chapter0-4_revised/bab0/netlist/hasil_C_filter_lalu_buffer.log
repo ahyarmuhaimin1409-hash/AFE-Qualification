@@ -1,0 +1,28 @@
+
+Note: No compatibility mode selected!
+
+
+Circuit: bab 0 - nominal dengan filter di jalur (bukti bahwa filter tim gagal settling)
+
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+No. of Data Rows : 361
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+Initial Transient Solution
+--------------------------
+
+Node                                   Voltage
+----                                   -------
+in                                         0.2
+x                                       0.1998
+out                                   0.199601
+vs#branch                         -1.99601e-07
+
+
+No. of Data Rows : 60028
+Note: Simulation executed from .control section 

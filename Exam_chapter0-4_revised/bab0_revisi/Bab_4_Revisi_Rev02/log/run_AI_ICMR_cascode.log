@@ -1,0 +1,22 @@
+
+Note: No compatibility mode selected!
+
+
+Circuit: bab 4 - icmr map - tail cascode transistor
+
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+No. of Data Rows : 661
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+No. of Data Rows : 661
+vcm_ad15_naik       =  6.417250e-01
+vcm_ad15_turun      =  2.848782e+00
+vcm_tail_ok         =  1.286894e+00
+vcm_input_batas     =  2.839337e+00
+ICMR = rentang Vcm di mana ad >= 15 DAN mtail >= 0 DAN min1 >= 0
+Note: Simulation executed from .control section 

@@ -1,0 +1,33 @@
+
+Note: No compatibility mode selected!
+
+
+Circuit: bab 0 - r1 perbaikan f0.1: rs tetap 10k, ditambah buffer
+
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+No. of Data Rows : 11
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+Initial Transient Solution
+--------------------------
+
+Node                                   Voltage
+----                                   -------
+in                                         0.2
+bin                                        0.2
+bo                                         0.2
+out                                    0.19999
+ebuf#branch                        -1.9999e-07
+vs#branch                               -2e-13
+
+
+No. of Data Rows : 8025
+vacq                =  1.19994e+00
+vfin                =  1.19994e+00
+sisa_persen = 0.000000000000e+00
+Note: Simulation executed from .control section 

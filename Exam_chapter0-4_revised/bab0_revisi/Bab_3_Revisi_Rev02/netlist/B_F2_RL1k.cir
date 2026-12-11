@@ -1,0 +1,30 @@
+Bab 3 - Misi B (follower) - F3.2: RL 1k, W 5u
+* Revisi Bab 3 Rev02 - netlist draf AI (Claude), 9 Des 2026. Wajib dijalankan dan dicek peserta.
+* Dua follower identik berdampingan:
+*   Mb1: bulk ke source (butuh well terisolasi: deep nwell / PMOS di nwell sendiri)
+*   Mb2: bulk ke ground (NMOS biasa di p-substrate) -> ada body effect
+Vdd dd 0 1.8
+Vgb gb 0 dc 1.1 ac 1 sin(1.1 .01 100k)
+Mb1 dd gb b1 b1 idealg W=5u L=1u
+Ib1 b1 0 500u
+Cb1 b1 bl1 1u
+Rlb1 bl1 0 1000
+Mb2 dd gb b2 0 idealg W=5u L=1u
+Ib2 b2 0 500u
+Cb2 b2 bl2 1u
+Rlb2 bl2 0 1000
+* body effect: GAMMA 0.45 V^0.5, PHI 0.8 V = MODEL-ASSUMED (nilai PDK OPEN)
+.model idealg nmos(level=1 vto=.5 kp=.005 gamma=.45 phi=.8)
+.control
+op
+print v(b1) v(b2) @mb1[gm] @mb2[gm] @mb2[gmbs]
+let eta = @mb2[gmbs]/@mb2[gm]
+let plafon = 1/(1+eta)
+print eta plafon
+ac dec 50 100 1Meg
+meas ac av_bulk_source find vm(b1) at=1k
+meas ac av_bulk_ground find vm(b2) at=1k
+print av_bulk_source av_bulk_ground
+echo "LULUS jika av >= 0.95"
+.endc
+.end

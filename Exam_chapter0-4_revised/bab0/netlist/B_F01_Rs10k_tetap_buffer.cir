@@ -1,0 +1,24 @@
+* REFERENSI AI - Bab 0 - F0.1 diperbaiki TANPA mengembalikan Rs ke 1k
+* Rs = 10k DIPERTAHANKAN. Perbaikan: buffer (model ideal, Rout MODEL-ASSUMED 50 ohm).
+* Pertanyaan: apakah port ADC settle <= 0.1 % pada 2 us walau Rs tetap 10k?
+* Catatan: Rin buffer dianggap sangat besar -> loading DC Rs hilang. Ini MODEL-ASSUMED.
+Vs   in 0 dc 1.2 pulse(0.2 1.2 1u 1p 1p 20u 50u)
+Rs   in  bin 10k
+Rbin bin 0 1e12
+Ebuf bo 0 bin 0 1
+Ro   bo  port 50
+Cp   port 0 100p
+Cin  port 0 100p
+Rin  port 0 1meg
+* uji probe sekaligus (defense 150 pF): hapus tanda * di baris berikut
+*Cpr port 0 150p
+.control
+tran 1n 8u
+meas tran vfin find v(port) at=7u
+meas tran vacq find v(port) at=3u
+let sisa_persen = 100*abs(vfin-vacq)/abs(vfin-0.2)
+print sisa_persen
+meas tran vdc find v(port) at=7u
+print vdc
+.endc
+.end

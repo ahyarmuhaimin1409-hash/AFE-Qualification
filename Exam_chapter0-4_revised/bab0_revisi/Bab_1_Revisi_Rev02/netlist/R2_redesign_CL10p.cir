@@ -1,0 +1,31 @@
+Bab 1 - R2 redesign F1.2: CL 10p DIPERTAHANKAN, W/L 4 dan RD 3k
+* Revisi Bab 1 Rev02 - netlist draf AI (Claude), 9 Des 2026. Wajib dijalankan dan dicek peserta.
+Vdd dd 0 1.8
+Vb  gb 0 dc 0.597497
+Vin g gb dc 0 ac 1 sin(0 10m 100k)
+M1 out g 0 0 teach W=4u L=1u
+.model teach NMOS(level=1 VTO=.5 KP=.00451 LAMBDA=.110864745)
+Rd dd out 3000
+Cc out load 1u
+Rl load 0 50000
+Cl out 0 10p
+.control
+op
+print @m1[id] v(out) @m1[gm] @m1[gds] @m1[vgs] @m1[vds]
+let vov = @m1[vgs]-0.5
+print vov
+echo "saturasi jika vds > vov (+10 mV ayunan gate)"
+ac dec 200 100 1G
+meas ac av_lf find vm(out) at=1k
+meas ac av_5m find vm(out) at=5meg
+let rasio_5m = av_5m/av_lf
+print av_lf rasio_5m
+echo "LULUS: av_lf >= 5 DAN rasio_5m >= 0.7071 (bandwidth >= 5 MHz)"
+tran 20n 60u
+meas tran vo_pp PP v(out) from=20u to=60u
+meas tran vds_min MIN v(out) from=20u to=60u
+let vo_pk = vo_pp/2
+print vo_pk vds_min
+echo "daya = VDD x ID; batas 0.25 mW"
+.endc
+.end

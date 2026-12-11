@@ -1,0 +1,29 @@
+
+Note: No compatibility mode selected!
+
+
+Circuit: bab 3 - misi b (follower) - f3.2: rl 1k, w 5u
+
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+No. of Data Rows : 1
+v(b1) = 4.000000e-01
+v(b2) = 3.251610e-01
+@mb1[gm] = 5.000000e-03
+@mb2[gm] = 5.000000e-03
+@mb2[gmbs] = 1.060584e-03
+eta = 2.121169e-01
+plafon = 8.250030e-01
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+No. of Data Rows : 201
+av_bulk_source      =  8.364965e-01
+av_bulk_ground      =  7.104703e-01
+av_bulk_source = 8.364965e-01
+av_bulk_ground = 7.104703e-01
+LULUS jika av >= 0.95
+Note: Simulation executed from .control section 

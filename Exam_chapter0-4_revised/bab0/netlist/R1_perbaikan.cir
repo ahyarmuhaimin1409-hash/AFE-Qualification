@@ -1,0 +1,23 @@
+Bab 0 - R1 perbaikan F0.1: Rs TETAP 10k, ditambah buffer
+*Buffer = model ideal, Rout 50 ohm MODEL-ASSUMED.
+Vs   in 0 dc 1.2 pulse(0.2 1.2 1u 1p 1p 20u 50u)
+Rs   in  bin 10000
+Rbin bin 0 1e12
+Ebuf bo 0 bin 0 1
+Ro   bo  out 50
+Ri   out 0 1000000
+C    out 0 200p
+.control
+set wr_singlescale
+set wr_vecnames
+set numdgt=12
+dc Vs .2 1.2 .1
+wrdata R1_dc.dat v(out)
+tran 1n 8u
+wrdata R1_tran.dat v(in) v(out)
+meas tran vacq find v(out) at=3u
+meas tran vfin find v(out) at=7u
+let sisa_persen = 100*abs(vfin-vacq)/abs(vfin-0.2)
+print sisa_persen
+.endc
+.end

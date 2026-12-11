@@ -1,0 +1,18 @@
+Bab 0 - nominal dengan filter DI JALUR (bukti bahwa filter tim gagal settling)
+* PERBAIKAN dibuat dengan bantuan AI (Claude), 9 Des 2026. Catat di AI_record. Buffer = model ideal, Rout 50 ohm MODEL-ASSUMED.
+Vs  in 0 dc 1.2 ac 1 pulse(0.2 1.2 1u 1p 1p 400u 800u)
+Rs  in  x 1000
+Rf  x   out 1k
+Cf  out 0 15.915494n
+C   out 0 200p
+Ri  out 0 1000000
+.control
+set wr_singlescale
+set wr_vecnames
+set numdgt=12
+ac dec 60 100 100Meg
+wrdata nominal_jalur_ac.dat vdb(out)
+tran 5n 300u
+wrdata nominal_jalur_tran.dat v(in) v(out)
+.endc
+.end

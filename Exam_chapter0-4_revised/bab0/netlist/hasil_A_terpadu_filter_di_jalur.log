@@ -1,0 +1,38 @@
+
+Note: No compatibility mode selected!
+
+
+Circuit: * referensi ai - bab 0 - satu jalur: vs - rs - rf - port (cf, cp, cin, rin di port)
+
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+No. of Data Rows : 1
+v(port) = 1.197605e+00
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+No. of Data Rows : 5001
+g2k                 =  -6.74616e-01
+g100k               =  -2.61397e+01
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+Initial Transient Solution
+--------------------------
+
+Node                                   Voltage
+----                                   -------
+in                                         0.2
+x                                       0.1998
+port                                  0.199601
+vs#branch                         -1.99601e-07
+
+
+No. of Data Rows : 60028
+vacq                =  2.59763e-01
+sisa_persen = 9.397173e+01
+Note: Simulation executed from .control section 

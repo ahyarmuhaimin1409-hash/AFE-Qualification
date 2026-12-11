@@ -1,0 +1,26 @@
+Bab 2 - Q3 compliance cabang C: sweep VC, cari titik IC keluar pita 95 uA
+* Revisi Bab 2 Rev02 - netlist draf AI (Claude), 9 Des 2026. Wajib dijalankan dan dicek peserta.
+Vdd dd 0 dc 3.3
+Ven en 0 dc 1
+Bref dd ref I=20u*max(v(en),min(1,max(0,(v(ref)-.25)/.1)))
+Mref ref ref 0 0 base W=1u L=1u
+.model base nmos(level=1 vto=.5 kp=.00062992126 lambda=.02)
+Ebuf drive 0 ref 0 1
+Rb drive bias 50k
+Cb bias 0 50p
+Vc c 0 0.30
+Mc c bias 0 0 base W=5u L=1u
+.control
+op
+print v(ref) v(bias) @mc[id]
+let vov_c = v(bias)-0.5
+print vov_c
+dc Vc 0 1 1m
+let ic = abs(i(vc))
+meas dc vc_95 when ic=95u rise=1
+meas dc ic_025 find ic at=0.25
+meas dc ic_030 find ic at=0.30
+print vc_95 ic_025 ic_030
+echo "spesifikasi compliance 0.25 V vs titik keluar pita (95 uA) dari sweep"
+.endc
+.end

@@ -1,0 +1,25 @@
+Bab 3 - Misi C (common gate) - R3 redesign: bias 20 uA (2x puncak sinyal), W 5u (gm 1 mS)
+* Revisi Bab 3 Rev02 - netlist draf AI (Claude), 9 Des 2026. Wajib dijalankan dan dicek peserta.
+Vdd dd 0 1.8
+Vgc gc 0 .9
+Mc dd gc c c ideal W=5u L=1u
+.model ideal nmos(level=1 vto=.5 kp=.005)
+Ic c 0 dc 20u ac 10u sin(20u 10u 100k)
+Rst c 0 1G
+.control
+op
+print v(c) @mc[gm] @mc[id]
+save all @mc[id]
+ac dec 50 100 1Meg
+meas ac zin_ohm find vm(c) at=1k
+let zin = zin_ohm/10u
+print zin
+tran 20n 40u
+meas tran vc_maks MAX v(c) from=10u to=40u
+meas tran vc_min MIN v(c) from=10u to=40u
+meas tran id_min MIN @mc[id] from=10u to=40u
+let gerak_mv = (vc_maks - vc_min)/2*1000
+print gerak_mv id_min
+echo "LULUS jika gerak_mv <= 20 DAN id_min > 0 (transistor tidak pernah cutoff)"
+.endc
+.end

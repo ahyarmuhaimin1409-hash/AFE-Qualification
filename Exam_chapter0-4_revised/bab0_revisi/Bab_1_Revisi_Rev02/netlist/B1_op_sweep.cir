@@ -1,0 +1,18 @@
+Bab 1 - B1 OP sweep: cari tegangan gate untuk ID = 100 uA (bukan dari angka teaching)
+* Revisi Bab 1 Rev02 - netlist draf AI (Claude), 9 Des 2026. Wajib dijalankan dan dicek peserta.
+Vdd dd 0 1.8
+Vb  g 0 dc 0.7
+M1 out g 0 0 teach W=1u L=1u
+.model teach NMOS(level=1 VTO=.5 KP=.00451 LAMBDA=.110864745)
+Rd dd out 8200
+.control
+dc Vb 0.4 1.0 0.1m
+meas dc vgq_18 find v(g) when i(Vdd)=-100u
+print vgq_18
+alter Vdd dc=1.5
+dc Vb 0.4 1.0 0.1m
+meas dc vgq_15 find v(g) when i(Vdd)=-100u
+print vgq_15
+echo "prediksi model: 0.700000 (VDD 1.8) dan 0.703069 (VDD 1.5)"
+.endc
+.end

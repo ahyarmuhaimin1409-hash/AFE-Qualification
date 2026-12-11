@@ -1,0 +1,25 @@
+* REFERENSI AI - Bab 0 - SATU jalur: Vs - Rs - Rf - port (Cf, CP, CIN, RIN di port)
+* Pertanyaan: kalau filter 10 kHz benar-benar dipasang di jalur ADC, apakah settling 2 us masih lolos?
+* Prediksi referensi: TIDAK (tau ~ 32 us, sisa ~94 %). Ganti RF/CF lalu run ulang.
+.param RF=1k CF=15.915494n
+Vs  in 0 dc 1.2 ac 1 pulse(0.2 1.2 1u 1p 1p 400u 800u)
+Rs  in  x 1k
+Rf  x  port {RF}
+Cf  port 0 {CF}
+Cp  port 0 100p
+Cin port 0 100p
+Rin port 0 1meg
+.control
+op
+print v(port)
+ac dec 60 100 10meg
+meas ac g2k  find vdb(port) at=2k
+meas ac g100k find vdb(port) at=100k
+tran 5n 300u
+* nilai akhir terbebani dihitung dari pembagi DC (bukan dari waveform yang belum settle)
+let k = 1e6/(1e6+1e3+1e3)   $ GANTI angka 1e3 kedua kalau RF diubah
+meas tran vacq find v(port) at=3u
+let sisa_persen = 100*(1.2*k - vacq)/(1.2*k - 0.2*k)
+print sisa_persen
+.endc
+.end

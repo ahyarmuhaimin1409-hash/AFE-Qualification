@@ -1,0 +1,28 @@
+
+Note: No compatibility mode selected!
+
+
+Circuit: bab 2 - q3 compliance cabang c: sweep vc, cari titik ic keluar pita 95 ua
+
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+No. of Data Rows : 1
+v(ref) = 7.501228e-01
+v(bias) = 7.501228e-01
+@mc[id] = 9.911307e-05
+vov_c = 2.501228e-01
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+No. of Data Rows : 1001
+vc_95               =  2.003538e-01
+ic_025              =  9.901451e-05
+ic_030              =  9.911306e-05
+vc_95 = 2.003538e-01
+ic_025 = 9.901451e-05
+ic_030 = 9.911306e-05
+spesifikasi compliance 0.25 V vs titik keluar pita (95 uA) dari sweep
+Note: Simulation executed from .control section 

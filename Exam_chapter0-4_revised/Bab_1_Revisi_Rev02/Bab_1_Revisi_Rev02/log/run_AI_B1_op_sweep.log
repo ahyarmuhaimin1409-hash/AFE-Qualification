@@ -1,0 +1,22 @@
+
+Note: No compatibility mode selected!
+
+
+Circuit: bab 1 - b1 op sweep: cari tegangan gate untuk id = 100 ua (bukan dari angka teaching)
+
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+No. of Data Rows : 6001
+vgq_18              =  7.000000e-01
+vgq_18 = 7.000000e-01
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+No. of Data Rows : 6001
+vgq_15              =  7.030692e-01
+vgq_15 = 7.030692e-01
+prediksi model: 0.700000 (VDD 1.8) dan 0.703069 (VDD 1.5)
+Note: Simulation executed from .control section 

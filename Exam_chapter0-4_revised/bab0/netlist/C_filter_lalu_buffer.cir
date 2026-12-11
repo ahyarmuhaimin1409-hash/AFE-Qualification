@@ -1,0 +1,20 @@
+* REFERENSI AI - Bab 0 - arsitektur: Vs - Rs - Rf - Cf (FILTER) -> buffer -> port ADC
+* Filter menentukan pita sinyal; buffer yang mengisi CP+CIN saat akuisisi.
+* fp contoh 20 kHz (rugi 2 kHz ~0.5 %). Target redaman 100 kHz = OPEN -> ubah RF/CF sesuai target.
+.param RF=1k CF=3.979n
+Vs   in 0 dc 1.2 ac 1 pulse(0.2 1.2 1u 1p 1p 200u 400u)
+Rs   in  x 1k
+Rf   x   filt {RF}
+Cf   filt 0 {CF}
+Ebuf bo 0 filt 0 1
+Ro   bo  port 50
+Cp   port 0 100p
+Cin  port 0 100p
+Rin  port 0 1meg
+.control
+ac dec 60 100 10meg
+meas ac g2k  find vdb(port) at=2k
+meas ac g100k find vdb(port) at=100k
+meas ac fp when vdb(port)=-3.0103
+.endc
+.end

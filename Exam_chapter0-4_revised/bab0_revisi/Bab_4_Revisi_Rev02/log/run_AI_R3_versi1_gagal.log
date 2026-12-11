@@ -1,0 +1,50 @@
+
+Note: No compatibility mode selected!
+
+
+Circuit: bab 4 - perbaikan f4.3: level shifter pmos transistor + tail cascode + mismatch, vcm 0.6 v
+
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+Note: Starting dynamic gmin stepping
+Note: Dynamic gmin stepping completed
+
+No. of Data Rows : 1
+v(s) = 5.319564e-01
+v(d1) = 2.306661e+00
+v(d2) = 2.286794e+00
+@m1[id] = 4.966697e-05
+@m2[id] = 4.966697e-05
+vos_out = 1.986679e-02
+marg_tail = -1.04945e-01
+marg_m1 = 1.675038e+00
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+Note: Starting dynamic gmin stepping
+Note: Dynamic gmin stepping completed
+
+No. of Data Rows : 2
+ad = 2.013236e+01
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+Note: Starting dynamic gmin stepping
+Note: Dynamic gmin stepping completed
+
+No. of Data Rows : 4001
+vos_in              =  9.868083e-04
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+Note: Starting dynamic gmin stepping
+Note: Dynamic gmin stepping completed
+
+No. of Data Rows : 2
+dvod_dcm = 1.551042e-03
+dit_ua = 1.551043e+00
+acm_se = 7.755213e-02
+cmrr_db = 8.226542e+01
+LULUS jika ad >= 15, CMRR >= 60 dB, marg_tail >= 0, marg_m1 >= 0
+Note: Simulation executed from .control section 

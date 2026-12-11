@@ -1,0 +1,22 @@
+
+Note: No compatibility mode selected!
+
+
+Circuit: bab 4 - icmr map - tail perilaku (baseline)
+
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+No. of Data Rows : 661
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+No. of Data Rows : 661
+vcm_ad15_naik       =  7.385179e-01
+vcm_ad15_turun      =  2.837158e+00
+vcm_tail_ok         =  8.495074e-01
+vcm_input_batas     =  2.827794e+00
+ICMR = rentang Vcm di mana ad >= 15 DAN mtail >= 0 DAN min1 >= 0
+Note: Simulation executed from .control section 

@@ -1,0 +1,55 @@
+
+Note: No compatibility mode selected!
+
+
+Circuit: bab 1 - f3 headroom: vdd 1.1 v, id dijaga 100 ua (vg dari op sweep)
+
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+No. of Data Rows : 1
+@m1[id] = 9.999970e-05
+v(out) = 2.800025e-01
+@m1[gm] = 9.643638e-04
+@m1[gds] = 1.075265e-05
+@m1[vgs] = 7.073900e-01
+@m1[vds] = 2.800025e-01
+vov = 2.073900e-01
+saturasi jika vds > vov (+10 mV ayunan gate)
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+No. of Data Rows : 1401
+av_lf               =  6.315262e+00
+av_5m               =  6.185702e+00
+av_lf = 6.315262e+00
+rasio_5m = 9.794846e-01
+LULUS: av_lf >= 5 DAN rasio_5m >= 0.7071 (bandwidth >= 5 MHz)
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+Initial Transient Solution
+--------------------------
+
+Node                                   Voltage
+----                                   -------
+dd                                         1.1
+gb                                     0.70739
+g                                      0.70739
+out                                   0.280002
+load                                         0
+vin#branch                                   0
+vb#branch                                    0
+vdd#branch                        -9.99997e-05
+
+
+No. of Data Rows : 3008
+vo_pp               =  1.262311e-01 from=  2.000000e-05 to=  6.000000e-05
+vds_min             =  2.158116e-01 at=  5.250560e-05
+vo_pk = 6.311555e-02
+vds_min = 2.158116e-01
+daya = VDD x ID; batas 0.25 mW
+Note: Simulation executed from .control section 

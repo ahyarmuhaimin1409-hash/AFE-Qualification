@@ -1,0 +1,36 @@
+Bab 4 - ICMR map - tail perilaku (baseline)
+* Revisi Bab 4 Rev02 - netlist draf AI (Claude), 9 Des 2026. Wajib dijalankan dan dicek peserta.
+Vdd dd 0 3.3
+Vcm cm 0 1.65
+Vdif dif 0 0
+Bp p 0 V=v(cm)+v(dif)/2
+Bn n 0 V=v(cm)-v(dif)/2
+M1 d1 p s s pair W=1u L=1u
+M2 d2 n s s pair W=1u L=1u
+.model pair nmos(level=1 vto=.55 kp=.01)
+.model tailn nmos(level=1 vto=.55 kp=.01 lambda=.1)
+.model lsp pmos(level=1 vto=-.55 kp=.004)
+R1 dd d1 20k
+R2 dd d2 20k
+Btail s 0 I=(100u+(v(s)-1)/1000000)*min(1,max(0,v(s)/.2))
+.options reltol=1e-6 abstol=1e-15 vntol=1e-12
+
+.control
+dc Vcm 0 3.3 5m
+let vod0 = v(d1)-v(d2)
+let mtail = v(s)-0.2
+let min1 = v(d1)-v(p)+0.55
+alter Vdif dc=1m
+dc Vcm 0 3.3 5m
+let vod1 = v(d1)-v(d2)
+let ad = abs(vod1 - dc1.vod0)/1m
+let mtail = v(s)-0.2
+let min1 = v(d1)-v(p)+0.55
+meas dc vcm_ad15_naik when ad=15 rise=1
+meas dc vcm_ad15_turun when ad=15 fall=1
+meas dc vcm_tail_ok when mtail=0 rise=1
+meas dc vcm_input_batas when min1=0 fall=1
+wrdata ICMR_nominal.dat ad mtail min1
+echo "ICMR = rentang Vcm di mana ad >= 15 DAN mtail >= 0 DAN min1 >= 0"
+.endc
+.end

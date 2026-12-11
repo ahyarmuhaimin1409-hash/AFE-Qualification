@@ -1,0 +1,1 @@
+Log run_AI_* = hasil run AI (ngspice-42). Tambahkan log run kamu sendiri dengan nama hasil_*.log, lalu hapus file ini.

@@ -1,0 +1,33 @@
+
+Note: No compatibility mode selected!
+
+
+Circuit: bab 2 - f2.2 cb 150p, supply dc
+
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+Using transient initial conditions
+
+No. of Data Rows : 10035
+ia_akhir            =  1.999995e-05
+ib_akhir            =  3.999990e-05
+ic_akhir            =  9.911305e-05
+vbias_akhir         =  7.501228e-01
+vref_akhir          =  7.501228e-01
+idd_akhir           =  -3.000000e-05
+ia_akhir = 1.999995e-05
+ib_akhir = 3.999990e-05
+ic_akhir = 9.911305e-05
+vref_akhir = 7.501228e-01
+vbias_akhir = 7.501228e-01
+p_mw = 6.240726e-01
+t_bias              =  5.180804e-05
+t_a                 =  3.580851e-05
+t_b                 =  3.580852e-05
+t_c                 =  3.722239e-05
+t_siap_abs_us = 5.180804e+01
+tvdd_us = 0.000000e+00
+t_siap_us = 5.180804e+01
+LULUS jika t_siap_us <= 20 (dihitung dari VDD mencapai 95 %; negatif = sudah siap sebelum VDD 95 %)
+Note: Simulation executed from .control section 

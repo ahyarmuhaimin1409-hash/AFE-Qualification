@@ -1,0 +1,50 @@
+
+Note: No compatibility mode selected!
+
+
+Circuit: bab 4 - perbaikan tahap 1: tail transistor tunggal (bukan perilaku) + mismatch
+
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+Note: Starting dynamic gmin stepping
+Note: Dynamic gmin stepping completed
+
+No. of Data Rows : 1
+v(s) = 9.981080e-01
+v(d1) = 2.261801e+00
+v(d2) = 2.241037e+00
+@m1[id] = 5.190994e-05
+@m2[id] = 5.190994e-05
+vos_out = 2.076398e-02
+marg_tail = 9.546573e-01
+marg_m1 = 1.161801e+00
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+Note: Starting dynamic gmin stepping
+Note: Dynamic gmin stepping completed
+
+No. of Data Rows : 2
+ad = 2.058195e+01
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+Note: Starting dynamic gmin stepping
+Note: Dynamic gmin stepping completed
+
+No. of Data Rows : 4001
+vos_in              =  1.008845e-03
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+Note: Starting dynamic gmin stepping
+Note: Dynamic gmin stepping completed
+
+No. of Data Rows : 2
+dvod_dcm = 1.879254e-03
+dit_ua = 1.879254e+00
+acm_se = 9.396269e-02
+cmrr_db = 8.079002e+01
+LULUS jika ad >= 15, CMRR >= 60 dB, marg_tail >= 0, marg_m1 >= 0
+Note: Simulation executed from .control section 

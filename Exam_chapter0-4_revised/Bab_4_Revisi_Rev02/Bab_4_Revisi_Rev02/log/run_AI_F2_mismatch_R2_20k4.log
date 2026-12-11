@@ -1,0 +1,42 @@
+
+Note: No compatibility mode selected!
+
+
+Circuit: bab 4 - f4.2: mismatch r2 20.4k, tail rout 1m
+
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+No. of Data Rows : 1
+v(s) = 1.000000e+00
+v(d1) = 2.300000e+00
+v(d2) = 2.280000e+00
+@m1[id] = 5.000000e-05
+@m2[id] = 5.000000e-05
+vos_out = 2.000000e-02
+marg_tail = 8.000000e-01
+marg_m1 = 1.200000e+00
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+No. of Data Rows : 2
+ad = 2.019975e+01
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+No. of Data Rows : 4001
+vos_in              =  9.901112e-04
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+No. of Data Rows : 2
+dvod_dcm = 1.999000e-04
+dit_ua = 1.999000e-01
+acm_se = 9.995000e-03
+cmrr_db = 1.000907e+02
+LULUS jika ad >= 15, CMRR >= 60 dB, marg_tail >= 0, marg_m1 >= 0
+Note: Simulation executed from .control section 

@@ -1,0 +1,53 @@
+Bab 4 - F4.1: tail lemah Rout 10k, simetris
+* Revisi Bab 4 Rev02 - netlist draf AI (Claude), 9 Des 2026. Wajib dijalankan dan dicek peserta.
+Vdd dd 0 3.3
+Vcm cm 0 1.65
+Vdif dif 0 0
+Bp p 0 V=v(cm)+v(dif)/2
+Bn n 0 V=v(cm)-v(dif)/2
+M1 d1 p s s pair W=1u L=1u
+M2 d2 n s s pair W=1u L=1u
+.model pair nmos(level=1 vto=.55 kp=.01)
+.model tailn nmos(level=1 vto=.55 kp=.01 lambda=.1)
+.model lsp pmos(level=1 vto=-.55 kp=.004)
+R1 dd d1 20k
+R2 dd d2 20k
+Btail s 0 I=(100u+(v(s)-1)/10000)*min(1,max(0,v(s)/.2))
+.options reltol=1e-6 abstol=1e-15 vntol=1e-12
+
+.control
+op
+print v(s) v(d1) v(d2) @m1[id] @m2[id]
+let vos_out = v(d1)-v(d2)
+let marg_tail = v(s)-0.2
+let marg_m1 = v(d1)-v(s)-(v(p)-v(s)-0.55)
+print vos_out marg_tail marg_m1
+* --- Ad: sweep Vdif +-1 mV
+dc Vdif -1m 1m 2m
+let vod = v(d1)-v(d2)
+let ad = abs(vod[1]-vod[0])/2m
+print ad
+* --- offset input terpisah: Vdif yang membuat vod = 0
+dc Vdif -20m 20m 10u
+let vodx = v(d1)-v(d2)
+meas dc vos_in when vodx=0 cross=1
+* --- common mode: Vcm 1.5499999999999998 -> 1.75 (dVcm 0.2 V), Vdif = 0
+dc Vcm 1.550 1.750 0.2
+let vodc = v(d1)-v(d2)
+let itail = (3.3-v(d1))/20e3 + (3.3-v(d2))/20e3
+let dvod_dcm = abs(vodc[1]-vodc[0])/0.2
+let dit_ua = (itail[1]-itail[0])*1e6
+let acm_se = abs(v(d1)[1]-v(d1)[0])/0.2
+print dvod_dcm dit_ua acm_se
+* floor numerik: perubahan vod di bawah 1 nV untuk dVcm 0.2 V dianggap nol
+if dvod_dcm*0.2 < 1e-9
+  let cmrr_db_min = 20*log10(dc1.ad*0.2/1e-9)
+  echo "CMRR di bawah floor numerik (dvod < 1 nV). Laporkan: CMRR > nilai berikut (dB):"
+  print cmrr_db_min
+else
+  let cmrr_db = 20*log10(dc1.ad/dvod_dcm)
+  print cmrr_db
+end
+echo "LULUS jika ad >= 15, CMRR >= 60 dB, marg_tail >= 0, marg_m1 >= 0"
+.endc
+.end
